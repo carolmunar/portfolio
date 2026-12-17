@@ -1,0 +1,544 @@
+/* ============================================================
+   HERO LAB — lab.css
+   ─────────────────────────────────────────────────────────────
+   Loaded AFTER style.css, only on lab.html.
+   Every rule here is scoped to a body class (fx-shadows, fx-depth…),
+   so unticking a checkbox in the panel removes the class and the
+   page falls straight back to the live styles.
+
+   PORTING LATER: copy the block for the improvement you want into
+   style.css and drop the "body.fx-…" prefix.
+
+   Order of the blocks:
+     0. Control panel
+     1. Shadows          (fx-shadows)
+     2. Parallax depths  (fx-depth — lives in lab.js, nothing here)
+     3. Idle motion      (fx-idle)
+     4. Entrance         (fx-entrance)
+     5. Dark lighting    (fx-darklight)
+     6. Hover            (fx-hover)
+     7. Accessibility    (fx-a11y)
+   ============================================================ */
+
+
+/* ============================================================
+   0. CONTROL PANEL
+   Styled like the chiva / plant tooltips: #e5e7eb, 16px radius.
+   ============================================================ */
+.lab-panel {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 10000;                 /* above every hero object and tooltip */
+    width: 248px;
+    padding: 16px;
+    background: #e5e7eb;
+    border-radius: 16px;
+    box-shadow: 0 12px 50px rgba(0, 0, 0, 0.15);
+    font-family: 'Space Mono', monospace;
+    font-size: 14px;
+    line-height: 1.4;
+    color: #000;
+}
+
+.lab-panel__title {
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.lab-panel label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    padding: 2px 0;
+}
+
+.lab-panel input[type="checkbox"] {
+    accent-color: #1e1e1e;
+    margin: 0;
+}
+
+.lab-panel hr {
+    border: 0;
+    border-top: 1px solid rgba(0, 0, 0, 0.12);
+    margin: 8px 0;
+}
+
+.lab-panel__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.lab-panel button {
+    font: inherit;
+    font-size: 13px;
+    padding: 4px 10px;
+    border: 1px solid #1e1e1e;
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+.lab-panel button:hover {
+    background: #1e1e1e;
+    color: #e5e7eb;
+}
+
+/* Hint shown next to "Simulate reduced motion" when Accessibility is off */
+.lab-panel .lab-hint {
+    font-size: 11px;
+    opacity: 0.6;
+}
+
+body.dark-mode .lab-panel {
+    background: #222222;
+    color: var(--color-text);
+}
+body.dark-mode .lab-panel input[type="checkbox"] { accent-color: #e8e6e0; }
+body.dark-mode .lab-panel button { border-color: var(--color-text); }
+body.dark-mode .lab-panel button:hover { background: var(--color-text); color: #222; }
+body.dark-mode .lab-panel hr { border-top-color: rgba(255, 255, 255, 0.15); }
+
+
+/* ============================================================
+   SHARED LIGHT DIRECTION
+   ─────────────────────────────────────────────────────────────
+   --lab-dx / --lab-dy = which way the light pushes shadows.
+   Light mode: window top-left → shadows go right (0.6) and down (1).
+   Dark mode with fx-darklight: lab.js overwrites these PER OBJECT
+   so shadows point away from the lamp.
+   They're plain numbers, multiplied by px below.
+   ============================================================ */
+body {
+    --lab-dx: 0.6;
+    --lab-dy: 1;
+    --lab-sat: 1;          /* fx-darklight drops this to .8 */
+}
+
+
+/* ============================================================
+   1. SHADOWS (fx-shadows)
+   ─────────────────────────────────────────────────────────────
+   Two kinds of shadow:
+   a) AMBIENT  — drop-shadow() on the image, follows its silhouette.
+   b) CONTACT  — a soft ellipse under the base (::after), floor objects only.
+
+   WHY put the shadow into a CSS variable (--lab-shadow)?
+   → Several rules want to write `filter` on the same image (shadow,
+     dark-mode desaturate, hover lift). One `filter` line that reads
+     variables lets them all combine instead of overwriting each other.
+   ============================================================ */
+
+/* ── a) Ambient shadow strength per object type ── */
+body.fx-shadows :is(#chair, #regal, #plantbig, #plantsmall, #book, #book2, #pulpfiction) {
+    /* FLOOR: 6px 10px 14px at 12% (spec). dx/dy scale the offset. */
+    --lab-shadow: drop-shadow(calc(var(--lab-dx) * 10px) calc(var(--lab-dy) * 10px) 14px rgba(0, 0, 0, 0.12));
+}
+
+body.fx-shadows :is(#frame, #lightswitch, #camera, #chiva, #plantsuculent, #plant) {
+    /* WALL + SHELF: tighter 2px 4px 6px at 14%.
+       (Camera, chiva, succulent and vine weren't in the spec's lists —
+        they sit on the shelf against the back panel, so I gave them the
+        tight "wall" shadow. That's also the base the hover lift grows from.) */
+    --lab-shadow: drop-shadow(calc(var(--lab-dx) * 3.33px) calc(var(--lab-dy) * 4px) 6px rgba(0, 0, 0, 0.14));
+}
+
+/* The one `filter` line for images. Only active when Shadows or
+   Dark lighting is on, so "Before" is exactly the live site.
+   Lamp is skipped (it keeps its own dark-mode glow from style.css).
+   Frame is skipped here because it has overflow:hidden, which would
+   cut its shadow off — it gets the filter on the box instead (below). */
+body:is(.fx-shadows, .fx-darklight) .hero-object:not(#lamp, #frame) img {
+    filter: saturate(var(--lab-sat)) var(--lab-shadow, drop-shadow(0 0 0 transparent));
+}
+
+body:is(.fx-shadows, .fx-darklight) #frame {
+    filter: saturate(var(--lab-sat)) var(--lab-shadow, drop-shadow(0 0 0 transparent));
+}
+
+/* Hover lift: same function list (saturate + drop-shadow) as the base,
+   so the browser can smoothly morph base shadow → lifted shadow
+   instead of the lifted shadow appearing from nothing. */
+body:is(.fx-shadows, .fx-darklight) :is(#pulpfiction, #camera, #chiva):hover img {
+    filter: saturate(var(--lab-sat)) drop-shadow(0 20px 40px rgba(0, 0, 0, 0.2));
+}
+
+/* Keep the live site's plant brightness hover when fx-hover is off */
+body:is(.fx-shadows, .fx-darklight):not(.fx-hover) #plantsmall:hover img {
+    filter: saturate(var(--lab-sat)) brightness(1.08) var(--lab-shadow, drop-shadow(0 0 0 transparent));
+}
+
+/* ── b) Contact shadows ──
+   Each floor object gets an ellipse in ::after.
+   The four variables are TUNED BY EYE per object (see the list below
+   each rule). bottom is "% of the object's height" — that's where the
+   feet/base end in the image, measured from its transparent padding.
+
+   z-index:-1 puts the ellipse behind the image but still inside the
+   object (the parallax transform makes each object its own layer). */
+body.fx-shadows :is(#chair, #regal, #plantbig, #plantsmall, #book, #book2, #pulpfiction)::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    left:   var(--cs-left, 12%);
+    width:  var(--cs-width, 76%);
+    height: var(--cs-height, 16px);
+    bottom: calc(var(--cs-bottom, 0%) - var(--cs-height, 16px) / 2);
+    background: radial-gradient(ellipse, rgba(0, 0, 0, 0.30) 0%, rgba(0, 0, 0, 0.10) 45%, transparent 70%);
+    filter: blur(3px);
+    /* Moves AGAINST the parallax (×-0.4) so the object seems to float
+       a touch above its shadow. The second part nudges it away from
+       the lamp in dark mode (0 in light mode, because dx = .6). */
+    transform: translateX(calc(var(--px, 0px) * -0.4 + (var(--lab-dx) - 0.6) * 12px));
+    transition: transform 0.4s ease;
+}
+
+/* TUNED BY EYE — contact shadow per object */
+#chair       { --cs-left: 14%; --cs-width: 74%; --cs-height: 18px; --cs-bottom: 11%; }
+#regal       { --cs-left: 3%;  --cs-width: 92%; --cs-height: 18px; --cs-bottom: 2.5%; }
+#plantbig    { --cs-left: 36%; --cs-width: 32%; --cs-height: 14px; --cs-bottom: 0.5%; }
+#plantsmall  { --cs-left: 24%; --cs-width: 50%; --cs-height: 14px; --cs-bottom: 12.5%; }
+#book        { --cs-left: 0%;  --cs-width: 80%; --cs-height: 8px;  --cs-bottom: 1%; }
+#book2       { --cs-left: 2%;  --cs-width: 86%; --cs-height: 8px;  --cs-bottom: 3%; }
+#pulpfiction { --cs-left: 6%;  --cs-width: 88%; --cs-height: 8px;  --cs-bottom: 17.5%; }
+
+
+/* ============================================================
+   3. IDLE MOTION (fx-idle)
+   ─────────────────────────────────────────────────────────────
+   Animations go on the inner <img>, never on .hero-object,
+   because .hero-object's transform belongs to the parallax.
+   ============================================================ */
+@keyframes lab-sway-lamp {
+    from { transform: rotate(-1deg); }
+    to   { transform: rotate(1deg); }
+}
+
+@keyframes lab-sway-leaf {
+    from { transform: rotate(-0.8deg); }
+    to   { transform: rotate(0.8deg); }
+}
+
+/* Lamp: pendulum from the top of the cord */
+body.fx-idle #lamp img {
+    transform-origin: 50% 0;
+    animation: lab-sway-lamp 7s ease-in-out infinite alternate;
+    /* lab.js also writes `rotate:` here for the switch-click swing.
+       `rotate` and `transform` are separate properties, so the swing
+       adds on top of the sway instead of replacing it. */
+}
+
+/* Monstera: sways from the pot. 9s so it never lines up with the lamp. */
+body.fx-idle #plantbig img {
+    transform-origin: 50% 100%;
+    animation: lab-sway-leaf 9s ease-in-out infinite alternate;
+}
+
+/* ── VINE ON THE SHELF (#plant) ──
+   A hanging plant moves like a soft pendulum, in two layers:
+
+   1. SWING  — the whole vine rotates from its pot.
+               Uses the `rotate` property.
+   2. BEND   — the lower tendrils trail behind the top
+               ("follow-through"). A small skewX() with the same
+               rhythm but started a bit LATER, so the tip catches up
+               after the top has already moved.
+               Uses `transform` — a separate property, so the two
+               layers add up instead of overwriting each other.
+
+   8.5s per swing: never lines up with the lamp (7s) or monstera (9s).
+   ease-in-out = slows at each end like a real pendulum. */
+@keyframes lab-vine-swing {
+    from { rotate: -1.4deg; }     /* TUNED BY EYE — swing size */
+    to   { rotate:  1.4deg; }
+}
+
+@keyframes lab-vine-bend {
+    from { transform: skewX(1deg); }    /* TUNED BY EYE — how much the tips trail */
+    to   { transform: skewX(-1deg); }
+}
+
+body.fx-idle #plant img {
+    /* TUNED BY EYE — the pot the vine hangs from: 58% across, 10% down the image */
+    transform-origin: 58% 10%;
+    animation:
+        lab-vine-swing 8.5s ease-in-out -3s   infinite alternate,
+        lab-vine-bend  8.5s ease-in-out -0.9s infinite alternate;  /* 2.1s behind the swing */
+    will-change: transform, rotate;   /* hint to the browser: keep this smooth */
+}
+
+/* During the entrance the lamp first lowers, then starts swaying.
+   lab.js sets that 1s delay directly on the lamp image when the
+   entrance plays (a CSS rule here would make the sway jump when
+   the entrance class is removed afterwards). */
+
+
+/* ============================================================
+   4. ENTRANCE (fx-entrance)
+   ─────────────────────────────────────────────────────────────
+   lab.js adds .lab-entering to <body> on load / on Replay.
+   These keyframes use the INDIVIDUAL properties translate / scale
+   (not `transform`), so they stack on top of the parallax transform
+   on the same box without fighting it.
+   fill-mode "both" = hidden before its delay starts, final pose after.
+   ============================================================ */
+@keyframes lab-in-rise {        /* wall: fade in + 6px rise */
+    from { opacity: 0; translate: 0 6px; }
+    to   { opacity: 1; translate: 0 0; }
+}
+
+@keyframes lab-in-drop {        /* furniture: drop 10px, squash, settle */
+    0%   { opacity: 0; translate: 0 -10px; scale: 1 1; }
+    55%  { opacity: 1; translate: 0 0;     scale: 1 0.97; }
+    100% { opacity: 1; translate: 0 0;     scale: 1 1; }
+}
+
+@keyframes lab-in-lower {       /* lamp: comes down 40px on its cord */
+    from { opacity: 0; translate: 0 -40px; }
+    to   { opacity: 1; translate: 0 0; }
+}
+
+@keyframes lab-in-grow {        /* plants: grow from the pot */
+    from { opacity: 0; scale: 1 0.85; }
+    to   { opacity: 1; scale: 1 1; }
+}
+
+@keyframes lab-in-pop {         /* small shelf / floor things */
+    from { opacity: 0; scale: 0.6; }
+    to   { opacity: 1; scale: 1; }
+}
+
+@keyframes lab-in-fade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+/* The settle curve — same as the live hover lifts */
+body.fx-entrance.lab-entering { --lab-settle: cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+/* 1) 0ms — wall pieces */
+body.fx-entrance.lab-entering :is(#frame, #lightswitch) {
+    animation: lab-in-rise 0.5s ease-out 0ms both;
+}
+
+/* 2) 150ms — shelf + chair */
+body.fx-entrance.lab-entering :is(#regal, #chair) {
+    transform-origin: 50% 100%;
+    animation: lab-in-drop 0.6s var(--lab-settle) 150ms both;
+}
+
+/* 3) 300ms — lamp */
+body.fx-entrance.lab-entering #lamp {
+    animation: lab-in-lower 0.7s var(--lab-settle) 300ms both;
+}
+
+/* 4) 450ms — plants (vine hangs, so it grows downward from the top) */
+body.fx-entrance.lab-entering :is(#plantbig, #plantsmall) {
+    transform-origin: 50% 100%;
+    animation: lab-in-grow 0.6s var(--lab-settle) 450ms both;
+}
+body.fx-entrance.lab-entering #plant {
+    transform-origin: 50% 0;
+    animation: lab-in-grow 0.6s var(--lab-settle) 450ms both;
+}
+
+/* 5) 600ms — things on the shelf, then the floor books, 40ms apart */
+body.fx-entrance.lab-entering :is(#camera, #chiva, #plantsuculent, #pulpfiction, #book2, #book) {
+    transform-origin: 50% 100%;
+    animation: lab-in-pop 0.4s var(--lab-settle) both;
+}
+body.fx-entrance.lab-entering #camera        { animation-delay: 600ms; }
+body.fx-entrance.lab-entering #chiva         { animation-delay: 640ms; }
+body.fx-entrance.lab-entering #plantsuculent { animation-delay: 680ms; }
+body.fx-entrance.lab-entering #pulpfiction   { animation-delay: 720ms; }
+body.fx-entrance.lab-entering #book2         { animation-delay: 760ms; }
+body.fx-entrance.lab-entering #book          { animation-delay: 800ms; }
+
+/* 6) 800ms — hero text */
+body.fx-entrance.lab-entering .hero-text {
+    animation: lab-in-fade 0.5s ease-out 800ms both;
+}
+
+
+/* ============================================================
+   5. DARK MODE LIGHTING (fx-darklight)
+   ─────────────────────────────────────────────────────────────
+   APPROACH I CHOSE: two overlay layers inside the hero, both
+   centred on the lamp (lab.js keeps --pool-x / --pool-y in sync):
+
+   .lab-dim   → "darkness". Multiplies the room by a radial mask:
+                ~.85 brightness under the lamp, .45 everywhere else.
+                Same result as brightness(.45) per object, but per
+                PIXEL — so the near half of the chair is lit and the
+                far half isn't, like a real light.
+   .lab-pool  → the warm amber glow, mix-blend-mode: screen.
+
+   Objects get saturate(.8) through --lab-sat (see Shadows block).
+   z-index 5: above every object (max 4), below the hero text (10).
+   ============================================================ */
+.lab-dim,
+.lab-pool {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+/* TUNED BY EYE — pool radii (lit core / fully dark edge) */
+.hero {
+    --pool-r0: 120px;
+    --pool-r1: 460px;
+}
+
+.lab-dim {
+    background: radial-gradient(
+        ellipse var(--pool-r1) calc(var(--pool-r1) * 0.85) at var(--pool-x, 30%) var(--pool-y, 45%),
+        rgba(0, 0, 0, 0.15) 0%,
+        rgba(0, 0, 0, 0.15) calc(var(--pool-r0) / var(--pool-r1) * 100%),
+        rgba(0, 0, 0, 0.55) 100%
+    );
+    mix-blend-mode: multiply;
+}
+
+.lab-pool {
+    background: radial-gradient(
+        ellipse calc(var(--pool-r1) * 0.8) calc(var(--pool-r1) * 0.6) at var(--pool-x, 30%) var(--pool-y, 45%),
+        rgba(255, 190, 90, 0.35) 0%,
+        rgba(255, 170, 70, 0.12) 45%,
+        transparent 100%
+    );
+    mix-blend-mode: screen;
+}
+
+body.fx-darklight.dark-mode .lab-dim,
+body.fx-darklight.dark-mode .lab-pool {
+    opacity: 1;
+}
+
+body.fx-darklight.dark-mode {
+    --lab-sat: 0.8;
+}
+
+/* Flicker when the switch is clicked (lab.js adds .lab-flicker for 250ms) */
+@keyframes lab-flicker {
+    0%   { opacity: 1; }
+    25%  { opacity: 0.4; }
+    50%  { opacity: 1; }
+    75%  { opacity: 0.7; }
+    100% { opacity: 1; }
+}
+
+body.fx-darklight.lab-flicker .hero {
+    animation: lab-flicker 250ms steps(1, end);
+}
+
+
+/* ============================================================
+   6. HOVER CONSISTENCY (fx-hover)
+   ============================================================ */
+
+/* Chair — the box itself stays click-through (pointer-events: none)
+   so it doesn't block the light switch, whose bottom edge sits under
+   the chair's (transparent) top. Instead an invisible ::before covers
+   just the seat + back, and hovering IT counts as hovering #chair. */
+body.fx-hover #chair::before {
+    content: '';
+    position: absolute;
+    /* TUNED BY EYE — the seat/back area of chair.webp */
+    left: 12%;
+    top: 20%;
+    width: 72%;
+    height: 50%;
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+/* Leaving: bounce back with the same overshoot curve as the other hovers */
+body.fx-hover #chair img {
+    transform-origin: 50% 100%;
+    transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Entering: seat compresses quickly */
+body.fx-hover #chair:hover img {
+    transform: scaleY(0.97);
+    transition: transform 0.18s ease-out;
+}
+
+/* Small plant — leaf rustle instead of the brightness flash.
+   Two quick oscillations in 400ms, pivoting from the pot. */
+@keyframes lab-rustle {
+    0%   { transform: rotate(0deg); }
+    20%  { transform: rotate(2deg); }
+    40%  { transform: rotate(-2deg); }
+    60%  { transform: rotate(2deg); }
+    80%  { transform: rotate(-2deg); }
+    100% { transform: rotate(0deg); }
+}
+
+body.fx-hover #plantsmall img {
+    transform-origin: 50% 88%;   /* 88% = where the pot meets the floor in the image */
+}
+
+body.fx-hover #plantsmall:hover img {
+    animation: lab-rustle 0.4s ease-in-out;
+}
+
+/* Cancel the live brightness flash. Uses the shared filter line when
+   Shadows/Dark lighting are on, plain "none" when they're off. */
+body.fx-hover:not(.fx-shadows, .fx-darklight) #plantsmall:hover img {
+    filter: none;
+}
+
+
+/* ============================================================
+   7. ACCESSIBILITY (fx-a11y)
+   ============================================================ */
+
+/* Glitch: no endless loop. It only runs while lab.js puts
+   .lab-glitch on the paragraph (once on scroll-in, and on hover). */
+body.fx-a11y .about-text,
+body.fx-a11y .about-text::before,
+body.fx-a11y .about-text::after {
+    animation-name: none;
+}
+
+body.fx-a11y .about-text.lab-glitch          { animation-name: glitch-move; animation-iteration-count: 1; }
+body.fx-a11y .about-text.lab-glitch::before  { animation-name: glitch-red;  animation-iteration-count: 1; }
+body.fx-a11y .about-text.lab-glitch::after   { animation-name: glitch-cyan; animation-iteration-count: 1; }
+
+/* REDUCED MOTION
+   lab.js adds .lab-rm when fx-a11y is on AND either the OS setting
+   "reduce motion" is on, or "Simulate reduced motion" is ticked.
+   (In production this block would live inside
+    @media (prefers-reduced-motion: reduce) { … } instead.) */
+body.lab-rm .hero,
+body.lab-rm .hero-object,
+body.lab-rm .hero-object img,
+body.lab-rm .hero-text,
+body.lab-rm .about-text,
+body.lab-rm .about-text::before,
+body.lab-rm .about-text::after {
+    animation: none !important;
+}
+
+/* Hover states still change, but with a short fade instead of movement */
+body.lab-rm .hero-object img {
+    transition: opacity 0.15s ease !important;
+}
+
+body.lab-rm .hero-object:hover img {
+    transform: none !important;
+}
+
+body.lab-rm .lab-dim,
+body.lab-rm .lab-pool {
+    transition: opacity 0.15s ease;
+}
