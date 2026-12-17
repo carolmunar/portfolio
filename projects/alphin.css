@@ -894,3 +894,186 @@ button:focus-visible {
 body {
     padding-bottom: 32px;
 }
+
+
+/* ============================================================
+   FLOATING SECTION MENU (left side)
+   ─────────────────────────────────────────────────────────────
+   Figma: Portfolio → nodes 422:106 (Default), 422:134 (Hover),
+   422:128 (Active). The menu itself is built by section-nav.js
+   from the page's own section titles, so it never lists a
+   section that doesn't exist.
+
+   THE 3 STATES
+   • Default → nothing selected yet: all items black
+   • Active  → you're reading a section: that one #3b3a3a,
+               the rest #9d9d9d
+   • Hover   → mouse over the menu: the item under the mouse
+               black, the rest #646363 (wins over Active)
+   ============================================================ */
+.cs-nav {
+    position: fixed;
+    /* Same grid as the header: the card's left edge lines up with
+       "Carol Munar" (.cs-header has padding-left: 97px).
+       If you ever change that header padding, change this too. */
+    left: 97px;
+    top: 50%;
+    z-index: 50;
+
+    display: flex;
+    flex-direction: column;
+    gap: 16px;                       /* Figma: gap 16 */
+    padding: 24px 16px;              /* Figma: py 24, px 16 */
+    min-width: 134px;                /* Figma: 102px text column + 32px padding */
+
+    /* ── LIQUID GLASS — Apple's "regular" variant ──
+       Apple HIG (Materials): navigation floats ABOVE content on Liquid
+       Glass, so content can "peek through". For components with text,
+       like sidebars, use the REGULAR variant: it blurs lightly and
+       lifts the brightness of what's behind so the words stay legible.
+       The glass is built from 4 layers:
+         1. this background + backdrop-filter  → the glass body
+         2. ::before                           → the bright rim (edge)
+         3. ::after                            → light that follows the mouse
+         4. section-nav.js (Chrome/Edge only)  → lensing: light bends at the
+            edges, like real glass. Safari/Firefox can't do this on the web
+            yet, so they get 1–3 only (still looks like glass). */
+    background: linear-gradient(160deg,
+        rgba(255, 255, 255, 0.40) 0%,
+        rgba(255, 255, 255, 0.18) 100%);          /* TUNE: tint — higher = whiter */
+    /* Safari/Firefox: a light blur. (Chrome/Edge replace this line from
+       section-nav.js with the lens version, which needs no blur.) */
+    -webkit-backdrop-filter: blur(2px) saturate(150%) brightness(1.06);
+    backdrop-filter: blur(2px) saturate(150%) brightness(1.06);   /* TUNE: blur */
+    border-radius: 8px;
+    /* Figma "Drop Shadow/400" + inner light: a highlight on the top-left
+       edge and a faint one bottom-right, like light passing through */
+    box-shadow:
+        inset 1px 1px 1px rgba(255, 255, 255, 0.75),
+        inset -1px -1px 1px rgba(255, 255, 255, 0.35),
+        0 4px 4px -4px rgba(12, 12, 13, 0.05),
+        0 16px 32px -4px rgba(12, 12, 13, 0.10);
+    isolation: isolate;     /* keeps the ::before/::after layers inside the card */
+
+    /* Hidden until you scroll to the first section (section-nav.js
+       adds .is-visible). Slides 8px from the left while fading in. */
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-8px, -50%);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.cs-nav.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(0, -50%);
+}
+
+/* One item */
+.cs-nav a {
+    font-family: 'Williwaw', serif;  /* Williwaw Book (Figma had 16px) */
+    font-size: 18px;
+    line-height: normal;
+    color: #000000;                  /* Default state */
+    text-decoration: none;
+    /* Legibility on glass: a soft white halo behind each word, so the
+       labels stay readable over busy screenshots (like Apple's
+       "vibrant" labels). Delete these 2 lines on a solid card. */
+    text-shadow: 0 0 6px rgba(255, 255, 255, 1),
+                 0 0 12px rgba(255, 255, 255, 0.8);
+    transition: color 0.2s ease;
+}
+
+/* ACTIVE — a section is being read */
+.cs-nav.has-active a           { color: #9d9d9d; }
+.cs-nav.has-active a.is-active { color: #3b3a3a; }
+
+/* HOVER — wins over Active. The second selector in each rule is there
+   because ".cs-nav.has-active a.is-active" is more specific, so it
+   needs an equally specific :hover version to be overridden. */
+.cs-nav:hover a,
+.cs-nav.has-active:hover a.is-active        { color: #646363; }
+.cs-nav:hover a:hover,
+.cs-nav.has-active:hover a.is-active:hover  { color: #000000; }
+
+/* Glass layer 2 — the RIM: a 1px edge that is brighter where light
+   hits (top-left) and fades along the sides. Drawn as a gradient
+   "border" with a mask so only the 1px ring shows. */
+.cs-nav::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg,
+        rgba(255, 255, 255, 0.95) 0%,
+        rgba(255, 255, 255, 0.15) 35%,
+        rgba(255, 255, 255, 0.10) 65%,
+        rgba(255, 255, 255, 0.60) 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    pointer-events: none;
+}
+
+/* Glass layer 3 — Apple's glass "lights up" where you touch it.
+   On hover, a soft glow follows the mouse (section-nav.js sets
+   --glass-x / --glass-y). */
+.cs-nav::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;            /* behind the words */
+    border-radius: inherit;
+    background: radial-gradient(120px circle at var(--glass-x, 50%) var(--glass-y, 0%),
+        rgba(255, 255, 255, 0.55), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+.cs-nav:hover::after { opacity: 1; }
+
+/* Accessibility — Apple's glass turns solid when people ask the
+   system to "Reduce transparency" or "Increase contrast". */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    .cs-nav {
+        background: #FFFFFF;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+    .cs-nav::after { display: none; }
+}
+
+/* Phones: no empty space on the left → no menu */
+@media (max-width: 768px) {
+    .cs-nav {
+        display: none;
+    }
+}
+
+/* People who prefer less motion: fade only, no slide */
+@media (prefers-reduced-motion: reduce) {
+    .cs-nav,
+    .cs-nav.is-visible {
+        transform: translate(0, -50%);
+        transition: opacity 0.15s ease;
+    }
+}
+
+/* Desktop: the floating menu already says which section you're in,
+   and it sits over the start of the grey section titles. So hide
+   those titles VISUALLY (screen readers still read them).
+   Only when the menu exists — section-nav.js adds .has-cs-nav to
+   <html>, so if that script ever fails the titles come back.
+   Phones (≤768px) have no menu, so they keep their titles. */
+@media (min-width: 769px) {
+    .has-cs-nav .cs-section-label h2 {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        padding: 0;          /* drop the 132px indent so it takes no space */
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+}
