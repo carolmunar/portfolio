@@ -198,6 +198,15 @@ body.fx-shadows :is(#chair, #regal, #plantbig, #plantsmall, #book, #book2, #pulp
     transition: transform 0.4s ease;
 }
 
+/* Phones: the mobile hero is a different composition (bigger, cropped
+   objects, no chair), so the floor ellipses tuned for desktop would land
+   in the wrong spot. Turn ONLY the contact shadows off there. */
+@media (max-width: 768px) {
+    body.fx-shadows :is(#chair, #regal, #plantbig, #plantsmall, #book, #book2, #pulpfiction)::after {
+        content: none;
+    }
+}
+
 /* TUNED BY EYE — contact shadow per object */
 #chair       { --cs-left: 14%; --cs-width: 74%; --cs-height: 18px; --cs-bottom: 11%; }
 #regal       { --cs-left: 3%;  --cs-width: 92%; --cs-height: 18px; --cs-bottom: 2.5%; }

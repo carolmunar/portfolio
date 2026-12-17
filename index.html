@@ -32,6 +32,9 @@
 
     <!-- Our main stylesheet -->
     <link rel="stylesheet" href="css/style.css?v=35">
+    <!-- Hero improvements (shadows, motion, dark-mode light…). Built in the
+         hero lab; each one is switched on by an fx-… class on <body> below. -->
+    <link rel="stylesheet" href="css/lab.css?v=2">
 
     <style>
         /* Estylar hover preview: images 2 and 3 have white UI screenshots
@@ -52,7 +55,20 @@
         })
     </script>
 </head>
-<body>
+<!-- Each fx-… class turns on one hero improvement (see css/lab.css).
+     Remove a class here to switch that improvement off. -->
+<body class="fx-shadows fx-depth fx-idle fx-entrance fx-darklight fx-hover fx-a11y">
+
+<!-- Entrance animation: start it hidden from the very first paint,
+     once per visit, and never for people who ask for reduced motion. -->
+<script>
+    try {
+        if (!sessionStorage.getItem('heroIntroPlayed') &&
+            !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            document.body.classList.add('lab-entering');
+        }
+    } catch (e) {}
+</script>
 
 <!-- <main> wraps all the visible page content , tells search engines "this is the main content" -->
 <main>
@@ -503,6 +519,8 @@
 
     <!-- Our JavaScript file (loaded at the bottom so HTML loads first) -->
     <script src="js/main.js?v=18"></script>
+    <!-- Hero improvements — must load AFTER main.js (it takes over the parallax) -->
+    <script src="js/lab.js?v=1"></script>
 
 </body>
 </html>

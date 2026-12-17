@@ -41,11 +41,18 @@
     var state = { fx: {}, reduced: false };
     FX.forEach(function (f) { state.fx[f] = true; });
 
-    /* Restore what you had last time (if anything was saved) */
-    try {
-        var saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        if (saved && saved.fx) state = saved;
-    } catch (e) { /* ignore broken saved data */ }
+    /* Is there a control panel on this page?
+       • YES (a lab page)  → restore your saved checkbox setup.
+       • NO  (the homepage) → everything stays ON for every visitor,
+                              and saved lab settings are ignored. */
+    var hasPanel = !!document.querySelector('.lab-panel');
+
+    if (hasPanel) {
+        try {
+            var saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+            if (saved && saved.fx) state = saved;
+        } catch (e) { /* ignore broken saved data */ }
+    }
 
     function save() {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
@@ -427,7 +434,23 @@
        D. START-UP
        ======================================================== */
     applyState();
-    playEntrance();                 /* in the lab: every load (production: once per session) */
+
+    /* Entrance:
+       • lab page → plays on every load (so you can keep checking it)
+       • homepage → plays once per visit (sessionStorage = "this tab, until closed").
+         The tiny script at the top of index.html already hid the objects
+         from the first paint if it's going to play. */
+    var INTRO_KEY = 'heroIntroPlayed';
+    var introPlayed = false;
+    try { introPlayed = !!sessionStorage.getItem(INTRO_KEY); } catch (e) {}
+
+    if (hasPanel || !introPlayed) {
+        playEntrance();
+        try { sessionStorage.setItem(INTRO_KEY, '1'); } catch (e) {}
+    } else {
+        body.classList.remove('lab-entering');
+    }
+
     requestAnimationFrame(tick);
 
 }());
