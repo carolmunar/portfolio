@@ -898,6 +898,30 @@ a.case-study--link:hover {
 
 
 /* ============================================================
+   10c. HOMEPAGE TOP LINKS — About / Say Hola!
+   ============================================================ */
+.home-nav {
+    position: absolute;      /* sits on top of the hero, scrolls away with it */
+    top: 40px;
+    right: 68px;             /* same spot as "Say Hola!" on the case studies */
+    z-index: 20;             /* above the plants */
+    display: flex;
+    gap: 24px;
+}
+
+.home-nav a {
+    font-family: 'TestSohneMono', 'Space Mono', monospace;
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--color-text);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.home-nav a:hover { text-decoration: none; }
+
+
+/* ============================================================
    11. ABOUT SECTION — CSS GLITCH + CHROMATIC ABERRATION
    ─────────────────────────────────────────────────────────────
    How the glitch effect works:
@@ -1383,6 +1407,16 @@ a.case-study--link:hover {
 
     .playground-caption {
         max-width: 100%;
+    }
+
+    /* ── TOP LINKS: on a light pill, so the plant behind doesn't hide them ── */
+    .home-nav {
+        top: 16px;
+        right: 16px;
+        gap: 16px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.85);
     }
 
     /* ── ABOUT: text width 339px, 16px ── */

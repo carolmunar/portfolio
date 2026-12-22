@@ -77,6 +77,45 @@ body {
     margin-top: 14px;  /* aligns with Figma top:54px */
 }
 
+/* ── HEADER LINKS (About + Say Hola!) ── */
+.cs-header-links {
+    display: flex;
+    gap: 24px;
+}
+
+/* ── ABOUT PAGE pieces ── */
+.about-portrait {
+    width: 260px;
+    max-width: 70%;
+    height: auto;
+    display: block;
+}
+
+.cs-section-content p a,
+.cs-section-content li a {
+    color: inherit;
+    text-underline-offset: 3px;
+}
+
+.about-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.about-action {
+    padding: 8px 12px;
+    font-size: 14px;
+    line-height: 1.4;
+    color: #ffffff;
+    background: #000000;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: opacity 0.15s ease;
+}
+
+.about-action:hover { opacity: 0.6; }
+
 /* ── MAIN WRAPPER ──
    Starts below the fixed header (73px in Figma) */
 .cs-main {

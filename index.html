@@ -31,7 +31,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
     <!-- Our main stylesheet -->
-    <link rel="stylesheet" href="css/style.css?v=36">
+    <link rel="stylesheet" href="css/style.css?v=37">
     <!-- Hero improvements (shadows, motion, dark-mode light…). Built in the
          hero lab; each one is switched on by an fx-… class on <body> below. -->
     <link rel="stylesheet" href="css/lab.css?v=2">
@@ -79,6 +79,12 @@
          All the decorative objects live inside here.
          ============================================ -->
     <section class="hero">
+
+        <!-- Top-right links: About opens its own page (about.html) -->
+        <nav class="home-nav" aria-label="Main">
+            <a href="about.html">About</a>
+            <a href="mailto:caritomunar@gmail.com">Say Hola!</a>
+        </nav>
 
         <!--
             HOW THE OBJECTS WORK:
@@ -428,83 +434,6 @@
                        preload="metadata">
                 </video>
             </div>
-        </div>
-
-    </section>
-
-
-    <!-- ============================================
-         PROBLEMS I SOLVE / HOW I WORK , two columns
-         ============================================ -->
-    <section class="section-howwork">
-
-        <div class="howwork-grid">
-
-            <div class="howwork-col">
-                <h2 class="section-title">Problems I solve</h2>
-                <p class="howwork-body">Complex B2B SaaS is where I do my best work. Onboarding flows that take hours, AI features nobody knows how to design yet, workflows that make sense to engineers but nobody else. I turn that complexity into products people actually use.</p>
-            </div>
-
-            <div class="howwork-col">
-                <h2 class="section-title">How I work</h2>
-                <p class="howwork-body">I embed in cross-functional teams and build trust fast. I've worked alongside engineers, PMs, sales, and C-level stakeholders, sometimes all in the same week. I push back when needed, align when it matters, and always bring the user back into the room.</p>
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- ============================================
-         ABOUT SECTION
-         ─────────────────────────────────────────
-         Each paragraph starts invisible (opacity:0).
-         JavaScript watches the page scroll and adds
-         the class .is-visible when each paragraph
-         enters the viewport , that triggers a CSS
-         transition (fade in + slide up).
-         ============================================ -->
-    <section class="section-about">
-
-        <h2 class="section-title">About me</h2>
-
-        <div class="about-paragraphs">
-
-            <p class="about-text">
-                Senior Product Designer at Rebuy, based in Berlin. I focus on B2B SaaS, reducing onboarding friction, simplifying complex workflows, and shipping products from 0 to 1.
-            </p>
-
-            <p class="about-text">
-                I've worked as a founding designer at early-stage startups and as part of large design organizations. I'm good at building cross-functional relationships and turning technical complexity into intuitive experiences.
-            </p>
-
-            <p class="about-text about-text--hint">
-                Some things up there reward curiosity.
-            </p>
-
-        </div>
-
-        <!-- Two CTA buttons below the about text -->
-        <div class="about-buttons">
-            <!-- Contact me → opens email client -->
-            <a href="mailto:caritomunar@gmail.com" class="about-btn">
-                Contact me
-                <!-- Mail icon -->
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <rect x="1.5" y="3.5" width="13" height="9" rx="1" stroke="currentColor" stroke-width="1.5"/>
-                    <path d="M1.5 4.5L8 9L14.5 4.5" stroke="currentColor" stroke-width="1.5"/>
-                </svg>
-            </a>
-            <!-- Download CV → triggers PDF download -->
-            <a href="CarolMunar_CV_SeniorProductDesigner.pdf" download class="about-btn">
-                Download CV
-                <!-- Download arrow icon -->
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <path d="M8 2V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                    <path d="M5 7.5L8 10.5L11 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M2 13H14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                </svg>
-            </a>
         </div>
 
     </section>

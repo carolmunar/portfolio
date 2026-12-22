@@ -170,7 +170,15 @@
            screen (Default state: all black), then Active once that
            section reaches the middle. Stays visible to the end. */
         var firstTop = items.length ? items[0].section.getBoundingClientRect().top : Infinity;
-        nav.classList.toggle('is-visible', firstTop <= window.innerHeight * 0.9);
+
+        /* …but wait until the page title has scrolled above the menu.
+           On the About page the first section is already on screen when
+           the page opens, and the menu would cover "Based in". */
+        var titleArea = document.querySelector('.cs-title-area');
+        var titleGone = !titleArea ||
+            titleArea.getBoundingClientRect().bottom <= nav.getBoundingClientRect().top;
+
+        nav.classList.toggle('is-visible', titleGone && firstTop <= window.innerHeight * 0.9);
 
         /* Active state */
         nav.classList.toggle('has-active', current !== null);

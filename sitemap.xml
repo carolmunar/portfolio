@@ -43,4 +43,11 @@
         <priority>0.8</priority>
     </url>
 
+    <!-- About page -->
+    <url>
+        <loc>https://carolmunar.com/about</loc>
+        <lastmod>2026-12-22</lastmod>
+        <priority>0.9</priority>
+    </url>
+
 </urlset>
