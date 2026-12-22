@@ -8,6 +8,13 @@
         <priority>1.0</priority>
     </url>
 
+    <!-- Case study: rebuy -->
+    <url>
+        <loc>https://carolmunar.com/projects/rebuy</loc>
+        <lastmod>2026-12-22</lastmod>
+        <priority>0.8</priority>
+    </url>
+
     <!-- Case study: Alphin -->
     <url>
         <loc>https://carolmunar.com/projects/alphin</loc>

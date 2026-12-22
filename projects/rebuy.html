@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>rebuy · Carol Munar</title>
+
+    <link rel="icon" type="image/png" href="../favicon.png">
+
+    <!-- SEO -->
+    <meta name="description" content="How Carol Munar redesigned camera selection at rebuy so more sellers could find the exact model they own.">
+    <link rel="canonical" href="https://www.carolmunar.com/projects/rebuy">
+
+    <!-- Open Graph -->
+    <meta property="og:type"        content="website">
+    <meta property="og:url"         content="https://www.carolmunar.com/projects/rebuy">
+    <meta property="og:title"       content="rebuy · Helping Sellers Find Their Camera · Carol Munar">
+    <meta property="og:description" content="How Carol Munar redesigned camera selection at rebuy so more sellers could find the exact model they own.">
+    <meta property="og:image"       content="https://www.carolmunar.com/logos/og-image.png">
+
+    <!-- Same fonts as main portfolio -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Case study styles -->
+    <link rel="stylesheet" href="alphin.css?v=12">
+    <!-- PostHog Analytics -->
+    <script>
+        !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group identify setPersonProperties setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroups onFeatureFlags addFeatureFlagsHandler onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+        posthog.init('phc_B0JxLwVXjqtCLqUhzrqNUlNWBGZ2Au1851EdzqLn0kw', {
+            api_host: 'https://eu.i.posthog.com',
+            defaults: '2026-01-30'
+        })
+    </script>
+    <!-- Only for this page: thin frame around white screens, and the playable demo -->
+    <style>
+        .rebuy-frame img { border: 1px solid #dfe7e6; border-radius: 10px; }
+    </style>
+    <link rel="stylesheet" href="rebuy-finder.css?v=4">
+</head>
+<body>
+
+    <!-- ============================================
+         HEADER
+         Fixed at the top. Same identity as index.
+         "Carol Munar / Product Designer" left,
+         "Start a project" right.
+         ============================================ -->
+    <header class="cs-header">
+        <div>
+            <!-- Clicking the name goes back to the portfolio -->
+            <a href="../index.html" class="cs-header-name">Carol Munar</a>
+            <p class="cs-header-role">Product Designer</p>
+        </div>
+        <a href="mailto:caritomunar@gmail.com" class="cs-header-contact">Say Hola!</a>
+    </header>
+
+
+    <main class="cs-main">
+
+        <div class="cs-title-area">
+            <div>
+                <span class="cs-company-name">rebuy</span>
+            </div>
+            <div>
+                <h1 class="cs-h1">Helping Sellers Find Their Camera</h1>
+            </div>
+            <div class="cs-meta">
+                <div class="cs-meta-item">
+                    <span class="cs-meta-label">Year</span>
+                    <span class="cs-meta-value">2026 · Ongoing</span>
+                </div>
+                <div class="cs-meta-item">
+                    <span class="cs-meta-label">Industry</span>
+                    <span class="cs-meta-value">B2C · E-commerce · Recommerce</span>
+                </div>
+                <div class="cs-meta-item">
+                    <span class="cs-meta-label">Scope</span>
+                    <span class="cs-meta-value">Senior Product Designer</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="cs-image-wrap rebuy-frame">
+            <img src="img/rebuy-hero.webp" alt="rebuy, choosing a camera type next to a large photo of the camera" width="2672" height="1240">
+        </div>
+
+        <!-- SECTION: PROBLEM (the h2 also feeds the floating menu) -->
+        <section class="cs-section">
+            <div class="cs-section-label">
+                <h2>Problem</h2>
+            </div>
+            <div class="cs-section-content">
+                <p>People can't sell a camera they can't find. rebuy buys used devices, and to get a price, a seller first has to identify exactly which camera they own.</p>
+                <p>The team had already launched a first version of a new selection flow. It helped Canon sellers, but it harmed Sony and Nikon.</p>
+                <p>Our working hypothesis was the picture. One cover image stood for a whole series of models that look different from each other. If the photo showed an Alpha 58 and you owned another Sony, you might not recognise yours.</p>
+
+                <div class="cs-brief">
+                    <p class="cs-label-orange">The Brief</p>
+                    <p class="cs-brief-text">
+                        Redesign the selection flow so sellers of every brand can find
+                        the exact model they own.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: RESEARCH (the h2 also feeds the floating menu) -->
+        <section class="cs-section">
+            <div class="cs-section-label">
+                <h2>Research</h2>
+            </div>
+            <div class="cs-section-content">
+                <p>This was my first task at rebuy. I started from the team's analysis of the first version, which recommended rethinking the single image, adding steps, and letting people skip.</p>
+                <p>Then I audited the flow model by model. The gap was wider than Sony: more cameras were missing for Nikon, and for Canon too, the brand that looked like a success.</p>
+
+                <div class="cs-brief">
+                    <p class="cs-label-orange">How Many Photos, and When?</p>
+                    <div class="cs-decisions">
+                        <div>
+                            <p class="cs-decision-title">A photo for every model.</p>
+                            <p>Easy to recognise, but a very long page on mobile.</p>
+                        </div>
+                        <div>
+                            <p class="cs-decision-title">One large preview.</p>
+                            <p>Compact, but it shows only one camera at a time.</p>
+                        </div>
+                        <div>
+                            <p class="cs-decision-title">What went live: both, at different moments.</p>
+                            <p>A large preview while sellers narrow down, then photo cards at the last step, when comparing matters most.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="cs-image-wrap">
+            <img src="img/rebuy-exploration.webp" alt="rebuy, three mobile explorations: photos for model groups, a photo for every model, and one large preview" width="2672" height="1700" loading="lazy">
+        </div>
+
+        <!-- SECTION: SOLUTION (the h2 also feeds the floating menu) -->
+        <section class="cs-section">
+            <div class="cs-section-label">
+                <h2>Solution</h2>
+            </div>
+            <div class="cs-section-content">
+                <p>I designed a flow that narrows down with questions, then lets sellers confirm by sight.</p>
+
+                <div class="cs-brief">
+                    <p class="cs-label-orange">The Flow</p>
+                    <div class="cs-decisions">
+                        <div>
+                            <p class="cs-decision-title">1. Choose the brand.</p>
+                            <p>Each brand is shown with a camera photo, not only a name.</p>
+                        </div>
+                        <div>
+                            <p class="cs-decision-title">2. Choose the camera type.</p>
+                            <p>A large preview sits beside the options, so the category names come with a picture.</p>
+                        </div>
+                        <div>
+                            <p class="cs-decision-title">3. Use names people can read off the camera.</p>
+                            <p>Canon models are grouped by their digits, such as "3-digit (100D to 850D)", so nobody has to scan a long list. Sony's Alpha 77, 68 and 58 are offered by name instead of hiding behind one image.</p>
+                        </div>
+                        <div>
+                            <p class="cs-decision-title">4. Confirm by sight.</p>
+                            <p>One card per model, with its photo, lens mount, colour and year. Sellers check their camera against the picture before rating its condition.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PLAYABLE DEMO: rebuy-finder.js builds it inside this empty box.
+             The noscript image is only for browsers with JavaScript off. -->
+        <div class="finder" id="camera-finder" role="group" aria-label="Interactive demo: find your camera"></div>
+        <p class="finder-note">A simplified demo of the live flow, translated from German, with a small selection of cameras.</p>
+        <noscript>
+            <div class="cs-image-wrap rebuy-frame">
+                <img src="img/rebuy-step4-cards.webp" alt="rebuy step 4, one card per model with photo, lens mount, colour and year" width="2342" height="1062">
+            </div>
+        </noscript>
+
+        <!-- SECTION: IMPACT (the h2 also feeds the floating menu) -->
+        <section class="cs-section">
+            <div class="cs-section-label">
+                <h2>Impact</h2>
+            </div>
+            <div class="cs-section-content">
+                <div class="cs-table-wrap">
+                    <table class="cs-table">
+                        <thead>
+                            <tr>
+                                <th>Sellers who...</th>
+                                <th>Old flow</th>
+                                <th>New flow</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Reached a camera product page</td>
+                                <td data-label="Old flow">65.2%</td>
+                                <td data-label="New flow">71.5%</td>
+                            </tr>
+                            <tr>
+                                <td>Viewed a Sony A-mount model</td>
+                                <td data-label="Old flow">1.0%</td>
+                                <td data-label="New flow">4.1%</td>
+                            </tr>
+                            <tr>
+                                <td>Viewed a Nikon D500 to D850 model</td>
+                                <td data-label="Old flow">1.6%</td>
+                                <td data-label="New flow">4.2%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>More sellers found their camera. In an A/B test of the whole new flow against the old one, the share of people reaching a camera product page rose from 65.2% to 71.5%, a statistically significant change. Views of the Sony and Nikon models also went up, although those groups are still small.</p>
+
+                <div class="cs-brief">
+                    <p class="cs-label-orange">Business Outcome: In Progress</p>
+                    <p class="cs-brief-text">
+                        The flow is live and we are still measuring. Finding a camera got
+                        easier, but the test showed no clear change in completed sales.
+                        Camera purchases dipped after the rollout. We don't know the cause
+                        yet, and finding it is the next piece of work.
+                    </p>
+                </div>
+
+                <p class="cs-nda-note">A/B test on rebuy.de, 23 October to 9 November 2026,
+about 2,400 users. Source: Amplitude.</p>
+            </div>
+        </section>
+
+        <!-- SECTION: LEARNINGS (the h2 also feeds the floating menu) -->
+        <section class="cs-section">
+            <div class="cs-section-label">
+                <h2>Learnings</h2>
+            </div>
+            <div class="cs-section-content">
+                <div>
+                    <p class="cs-decision-title">One image can't stand for models that look different.</p>
+                    <p>A cover photo saves space, but when it shows the wrong camera, it tells sellers theirs isn't there.</p>
+                </div>
+                <div>
+                    <p class="cs-decision-title">An overall result can hide harm to specific brands.</p>
+                    <p>The first version helped Canon while harming Sony and Nikon. Looking brand by brand is what showed the problem.</p>
+                </div>
+                <div>
+                    <p class="cs-decision-title">Finding a camera and selling it are separate problems.</p>
+                    <p>Solving the first didn't solve the second. Both need to be measured.</p>
+                </div>
+
+                <div class="cs-brief">
+                    <p class="cs-label-orange">Next Steps</p>
+                    <div class="cs-decisions">
+                        <div>
+                            <p class="cs-decision-title">Understand the dip in purchases.</p>
+                            <p>Investigate what changed after the rollout.</p>
+                        </div>
+                        <div>
+                            <p class="cs-decision-title">Follow sellers past the product page.</p>
+                            <p>Find where they drop off between finding their camera and selling it.</p>
+                        </div>
+                        <div>
+                            <p class="cs-decision-title">Keep refining the Sony path.</p>
+                            <p>Review which options and models belong in the list.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="cs-footer-role">
+                    Role: Senior Product Designer · Flow audit, interaction design,
+                    design exploration
+                </p>
+            </div>
+        </section>
+
+        <!-- No prev/next link yet: we add it when the page joins the site -->
+        <footer class="cs-footer">
+            <a href="mari.html" class="cs-next-link">Next: Mari →</a>
+        </footer>
+
+    </main>
+
+    <!-- ============================================
+         SITE FOOTER , same as the index page
+         LinkedIn, GitHub, Substack / copyright / credits
+         ============================================ -->
+    <footer class="site-footer">
+        <div class="footer-logos">
+            <a href="https://www.linkedin.com/in/carolmunar/" target="_blank" rel="noopener" aria-label="LinkedIn">
+                <img src="../logos/linkedin.svg" alt="LinkedIn" width="24" height="24">
+            </a>
+            <a href="https://github.com/carolmunar" target="_blank" rel="noopener" aria-label="GitHub">
+                <img src="../logos/github.svg" alt="GitHub" width="24" height="24">
+            </a>
+            <a href="https://substack.com/@carolmunar" target="_blank" rel="noopener" aria-label="Substack">
+                <img src="../logos/substack.svg" alt="Substack" width="24" height="24">
+            </a>
+        </div>
+        <p class="footer-copy">©2026 Carol Munar</p>
+        <p class="footer-made">Made it with 🖤 and <a href="https://claude.ai/code" target="_blank" rel="noopener">Claude Code</a></p>
+    </footer>
+
+    <!-- Progressive blur overlay , blur.js fills this with 8 inner layers -->
+    <div id="scroll-blur" aria-hidden="true"></div>
+    <script src="blur.js"></script>
+    <!-- Floating section menu on the left (styles in alphin.css) -->
+    <script src="section-nav.js?v=6"></script>
+    <!-- Playable camera finder (styles in rebuy-finder.css) -->
+    <script src="rebuy-finder.js?v=3"></script>
+
+</body>
+</html>

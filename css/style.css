@@ -753,6 +753,11 @@ body.dark-mode #switch-off-img { display: block; }
                                 Logo height = 90px. Gap between rows = 114 − 90 = 24px. */
 }
 
+/* Hide a row without deleting it: add the word "hidden" to its <a> in
+   index.html. This rule is needed because "display: flex" above would
+   otherwise win over the browser's own rule for hidden elements. */
+.case-study[hidden] { display: none; }
+
 /* When a case-study row is wrapped in an <a> link,
    remove the default link styling (blue color, underline)
    so it looks identical to a plain div. */
@@ -1504,6 +1509,25 @@ a.case-study--link:hover {
 #preview-agrofy img:nth-child(2) {   /* hover2 — right, shorter */
     left: 295px; top: 32px;
     width: 267px; height: 174px;
+}
+
+
+/* ── REBUY — 2 screens stacked: the question, then the photo cards */
+#preview-rebuy { height: 482px; }
+
+#preview-rebuy img {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    mix-blend-mode: normal;     /* keeps the white cards white in dark mode */
+}
+#preview-rebuy img:nth-child(1) {   /* hover1 — choosing the camera type */
+    left: 0; top: 0;
+    width: 400px; height: 206px;
+}
+#preview-rebuy img:nth-child(2) {   /* hover2 — one card per model */
+    left: 0; top: 222px;
+    width: 572px; height: 260px;
 }
 
 

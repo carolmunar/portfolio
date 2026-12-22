@@ -337,6 +337,7 @@ if (window.innerWidth > 768) {
 
     /* Map each data-project value to its preview-set element */
     const previewMap = {
+        'rebuy':   document.getElementById('preview-rebuy'),
         'alphin':  document.getElementById('preview-alphin'),
         'adjust':  document.getElementById('preview-adjust'),
         'agrofy':  document.getElementById('preview-agrofy'),

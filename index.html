@@ -31,7 +31,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
     <!-- Our main stylesheet -->
-    <link rel="stylesheet" href="css/style.css?v=35">
+    <link rel="stylesheet" href="css/style.css?v=36">
     <!-- Hero improvements (shadows, motion, dark-mode light…). Built in the
          hero lab; each one is switched on by an fx-… class on <body> below. -->
     <link rel="stylesheet" href="css/lab.css?v=2">
@@ -231,6 +231,17 @@
 
         <h2 class="section-title">Recent experiences</h2>
 
+        <!-- Case study: rebuy , light teal (current job, so it goes first) -->
+        <a href="projects/rebuy.html" class="case-study case-study--link" data-project="rebuy">
+            <div class="case-logo" style="background-color: #a6e8ed;">
+                <img src="logos/rebuy.svg" alt="rebuy" loading="lazy">
+            </div>
+            <div class="case-content">
+                <p class="case-title">Helping Sellers Find Their Camera</p>
+                <span class="case-see-more">See more &rarr;</span>
+            </div>
+        </a>
+
         <!-- Case study 1: Mari , deep teal -->
         <a href="projects/mari.html" class="case-study case-study--link" data-project="mari">
             <div class="case-logo" style="background-color: #00FFB2;">
@@ -277,8 +288,10 @@
             </div>
         </a>
 
-        <!-- Case study 5: Estylar , dark purple -->
-        <a href="projects/estylar.html" class="case-study case-study--link" data-project="estylar">
+        <!-- Case study 5: Estylar , dark purple
+             HIDDEN FOR NOW (least viewed in PostHog, December 2026).
+             To show it again, delete the word "hidden" in the line below. -->
+        <a href="projects/estylar.html" class="case-study case-study--link" data-project="estylar" hidden>
             <div class="case-logo" style="background-color: #333366;">
                 <img src="logos/estylar.svg" alt="Estylar" loading="lazy">
             </div>
@@ -387,6 +400,10 @@
                     </div>
 
                 </div><!-- /alp-card -->
+            </div>
+            <div class="preview-set" id="preview-rebuy">
+                <img src="projects/img/hover/rebuy_hover1.webp" alt="">
+                <img src="projects/img/hover/rebuy_hover2.webp" alt="">
             </div>
             <div class="preview-set" id="preview-adjust">
                 <img src="projects/img/hover/adjust_hover1.webp" alt="">
@@ -518,7 +535,7 @@
     </footer>
 
     <!-- Our JavaScript file (loaded at the bottom so HTML loads first) -->
-    <script src="js/main.js?v=18"></script>
+    <script src="js/main.js?v=19"></script>
     <!-- Hero improvements — must load AFTER main.js (it takes over the parallax) -->
     <script src="js/lab.js?v=1"></script>
 

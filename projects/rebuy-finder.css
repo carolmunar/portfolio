@@ -1,0 +1,163 @@
+/* ============================================================
+   REBUY CAMERA FINDER: rebuy-finder.css
+   Styles for the playable demo. Only the rebuy page loads this.
+   Everything starts with .finder so it can't affect other pages.
+   ============================================================ */
+.finder {
+    /* Colours taken from the rebuy screens */
+    --navy: #1f2b38;
+    --line: #cfdbe4;
+    --teal: #1a99aa;
+    --pale: #eef7f8;
+
+    margin: 92px 68px 0;                 /* same margins as the images */
+    padding: 40px 40px 40px 190px;       /* left space keeps the camera clear of the floating menu */
+    background: var(--pale);
+    border-radius: 10px;
+    display: grid;
+    grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
+    gap: 40px;
+    align-items: center;
+}
+
+/* ── LEFT: the camera you were given ── */
+.finder-yours { display: flex; flex-direction: column; gap: 12px; }
+.finder-kicker { color: #c24100; font-size: 16px; }
+.finder-task { font-size: 18px; line-height: 1.4; letter-spacing: -0.2px; }
+.finder-hint { font-size: 14px; color: #55606b; min-height: 84px; }
+
+.finder-photo {
+    position: relative;
+    background: #fff;
+    border-radius: 16px;
+    padding: 24px;
+    height: 260px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: zoom-in;
+    touch-action: pan-y;                 /* phones can still scroll the page */
+}
+.finder-photo img { max-width: 100%; max-height: 100%; display: block; }
+
+.finder-lens {
+    position: absolute;
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    box-shadow: 0 8px 28px rgba(31, 43, 56, .35);
+    background-color: #fff;
+    background-repeat: no-repeat;
+    background-origin: border-box;
+    pointer-events: none;
+    opacity: 0; transform: scale(.8);
+    transition: opacity .15s ease-out, transform .15s ease-out;
+}
+.finder-lens.is-on { opacity: 1; transform: none; }
+
+.finder-thumbs { display: flex; gap: 8px; }
+.finder-thumbs button {
+    flex: 1; height: 52px; padding: 6px;
+    background: #fff; border: 2px solid transparent; border-radius: 10px;
+    cursor: pointer; opacity: .65; transition: opacity .15s, border-color .15s;
+}
+.finder-thumbs img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.finder-thumbs button:hover { opacity: 1; }
+.finder-thumbs button[aria-pressed="true"] { opacity: 1; border-color: var(--teal); }
+
+/* ── RIGHT: the rebuy screen ── */
+.finder-app, .finder-app button {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;   /* like the product */
+    color: var(--navy);
+}
+.finder-app {
+    background: #fff;
+    border-radius: 16px;
+    padding: 24px 28px;
+    scroll-margin-top: 100px;            /* stops below the fixed header */
+    min-height: 640px;                   /* fixed height: the page doesn't jump between steps */
+    display: flex; flex-direction: column;
+    box-shadow: 0 12px 40px rgba(31, 43, 56, .08);
+}
+.finder-bar { display: flex; flex-wrap: wrap; gap: 4px 8px; font-size: 14px; color: #5d6873; }
+.finder-bar button { background: none; border: 0; font-size: 14px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.finder-bar i { font-style: normal; color: #a9b5bf; }
+
+.finder-screen { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 16px 0; }
+.finder-screen.is-entering { animation: finder-in .28s ease-out; }
+.finder-screen h3 { font-size: 24px; line-height: 1.25; font-weight: 700; text-align: center; outline: none; }
+.finder-text { font-size: 16px; text-align: center; max-width: 440px; margin: 12px auto 24px; }
+.finder-message { font-size: 15px; text-align: center; min-height: 23px; color: #9a3412; }
+
+/* Photo cards (step 1 and step 4) */
+.finder-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 20px; }
+.finder-card {
+    width: 150px;                        /* four cards fit in one row */
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    padding: 12px 8px; background: #fff;
+    border: 1.5px solid var(--line); border-radius: 12px;
+    cursor: pointer; transition: border-color .15s, transform .15s ease-out, box-shadow .15s;
+}
+.finder-card:hover { border-color: var(--teal); transform: translateY(-3px); box-shadow: 0 8px 20px rgba(31, 43, 56, .1); }
+.finder-card img { width: 100%; height: 92px; object-fit: contain; }
+.finder-card strong { font-size: 14px; line-height: 1.25; }
+.finder-brands .finder-card { padding: 24px 12px; }
+.finder-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+.finder-tags span { background: #f3f6f8; border-radius: 5px; padding: 2px 6px; font-size: 12px; }
+.finder-choose { margin-top: auto; width: 100%; padding: 7px; border-radius: 99px; background: var(--navy); color: #fff; font-size: 13px; font-weight: 700; }
+.finder-card.is-wrong .finder-choose { background: #9a3412; }
+.finder-card.is-wrong { border-color: #d9602b; animation: finder-shake .35s ease-in-out; }
+
+/* Question with a large preview (steps 2 and 3) */
+.finder-question { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
+.finder-question h3 { text-align: left; margin-bottom: 20px; }
+.finder-preview { text-align: center; }
+.finder-preview img { width: 100%; height: 240px; object-fit: contain; display: block; margin-bottom: 16px; }
+.finder-preview span { display: inline-block; background: #f3f6f8; border-radius: 6px; padding: 5px 10px; font-size: 14px; }
+.finder-options { display: flex; flex-direction: column; gap: 10px; }
+.finder-options button {
+    min-height: 50px; padding: 8px 12px; font-size: 16px; background: #fff;
+    border: 1.5px solid var(--line); border-radius: 10px; cursor: pointer;
+    transition: border-color .15s, background-color .15s;
+}
+.finder-options button:hover { border-color: var(--navy); }
+.finder-options button[aria-pressed="true"] { border-color: var(--navy); box-shadow: inset 0 0 0 1.5px var(--navy); background: #f5fbfe; }
+.finder-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 24px; }
+.finder-app .finder-next { align-self: center; padding: 13px 28px; border: 0; border-radius: 99px; background: var(--navy); color: #fff; font-size: 16px; font-weight: 700; cursor: pointer; }
+.finder-app .finder-next:disabled { background: #6d7680; cursor: not-allowed; }
+.finder-back { background: none; border: 0; padding: 12px 8px; font-size: 16px; cursor: pointer; }
+
+.finder-found { display: flex; flex-direction: column; align-items: center; }
+.finder-found img { height: 220px; max-width: 100%; object-fit: contain; margin-bottom: 20px; }
+
+.finder button:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+
+.finder-note { margin: 12px 68px 0; font-size: 12px; color: #666; }
+
+/* The floating menu steps aside while you play and comes back after */
+body:has(.finder:hover) .cs-nav,
+body:has(.finder :focus-visible) .cs-nav { opacity: 0; pointer-events: none; }
+
+@keyframes finder-in { from { opacity: 0; transform: translateX(14px); } }
+@keyframes finder-shake { 25% { transform: translateX(-5px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-3px); } }
+
+/* Smaller laptops and tablets: camera on top, flow below */
+@media (max-width: 1180px) {
+    .finder { grid-template-columns: minmax(0, 1fr); padding: 32px 32px 32px 170px; }   /* 170px: room for the floating menu */
+    .finder-hint { min-height: 0; }
+}
+@media (max-width: 768px) {
+    .finder { margin: 48px 20px 0; padding: 16px; gap: 20px; }
+    .finder-note { margin: 12px 20px 0; }
+    .finder-photo { height: 200px; padding: 16px; }
+    .finder-app { padding: 16px; min-height: 560px; }
+    .finder-screen h3 { font-size: 20px; }
+    .finder-cards { gap: 8px; }
+    .finder-card { width: calc(50% - 4px); }          /* two per row */
+    .finder-question { grid-template-columns: 1fr; gap: 16px; }
+    .finder-question h3 { margin-bottom: 14px; }
+    .finder-preview img { height: 150px; margin-bottom: 10px; }
+}
+
+/* People who asked their device for less motion get none */
+@media (prefers-reduced-motion: reduce) {
+    .finder *, .finder-screen.is-entering, .finder-card.is-wrong { animation: none !important; transition: none !important; }
+}
