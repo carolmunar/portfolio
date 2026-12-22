@@ -31,7 +31,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
     <!-- Our main stylesheet -->
-    <link rel="stylesheet" href="css/style.css?v=37">
+    <link rel="stylesheet" href="css/style.css?v=38">
     <!-- Hero improvements (shadows, motion, dark-mode light…). Built in the
          hero lab; each one is switched on by an fx-… class on <body> below. -->
     <link rel="stylesheet" href="css/lab.css?v=2">
@@ -210,20 +210,14 @@
         <!-- Section heading , same font/size as hero h1 -->
         <h2 class="section-title">Currently working</h2>
 
-        <!-- Small label above the description , Elternpop logo sits inline after the text.
-             Logo links to the live product site in a new tab. -->
-        <p class="work-label">Designing something new called
-            <a href="https://elternpop.com" target="_blank" rel="noopener" aria-label="Elternpop (opens in new tab)">
-                <img src="logos/ElternpopLogo.svg?v=2"      alt="Elternpop" class="work-inline-logo" id="elternpop-logo-dark">
-                <img src="logos/ElternpopLogoLight.svg?v=2" alt="Elternpop" class="work-inline-logo" id="elternpop-logo-light">
-            </a>
-        </p>
+        <!-- Small label above the description -->
+        <p class="work-label">Senior Product Designer at rebuy</p>
 
-        <!-- Project description -->
+        <!-- What I'm doing there right now -->
         <p class="work-body">
-            Navigating parental benefits in Germany is hard enough when you speak the language.
-            I'm building ElternPop for families like mine, expats trying to understand Elterngeld,
-            Elternzeit, and Kindergeld without a German bureaucracy degree.
+            I'm redesigning how people sell their devices to rebuy. I research what sellers
+            need in each product category, and set up A/B tests so we check design decisions
+            with data before building everything.
         </p>
 
     </section>
@@ -244,17 +238,6 @@
             </div>
             <div class="case-content">
                 <p class="case-title">Helping Sellers Find Their Camera</p>
-                <span class="case-see-more">See more &rarr;</span>
-            </div>
-        </a>
-
-        <!-- Case study 1: Mari , deep teal -->
-        <a href="projects/mari.html" class="case-study case-study--link" data-project="mari">
-            <div class="case-logo" style="background-color: #00FFB2;">
-                <img src="logos/Mari.svg" alt="Mari" loading="lazy">
-            </div>
-            <div class="case-content">
-                <p class="case-title">Four-Agent AI Planning Pipeline (Hackathon Prototype)</p>
                 <span class="case-see-more">See more &rarr;</span>
             </div>
         </a>
@@ -424,16 +407,39 @@
                 <img src="projects/img/hover/estylar_hover2.webp" alt="">
                 <img src="projects/img/hover/estylar_hover3.webp" alt="">
             </div>
+        </div>
 
-            <!-- Mari: video preview , plays first 5s on hover, loops -->
-            <div class="preview-set" id="preview-mari">
-                <video id="mari-hover-video"
-                       src="projects/img/heroMari.mp4?v=1"
-                       muted
-                       playsinline
-                       preload="metadata">
-                </video>
-            </div>
+    </section>
+
+
+    <!-- ============================================
+         PLAYGROUND SECTION
+         Projects made and explored with AI tools.
+         One card = one <a class="playground-item">.
+         To add a project, copy a card and change its link,
+         image and texts.
+         ============================================ -->
+    <section class="section-playground" id="playground">
+
+        <h2 class="section-title">Playground</h2>
+        <p class="playground-intro">Products and prototypes I created while exploring AI tools.</p>
+
+        <div class="playground-grid">
+
+            <a href="projects/elternpop.html" class="playground-item" data-project="elternpop">
+                <img src="projects/img/playground/elternpop.webp" alt="" width="1000" height="625" loading="lazy">
+                <p class="playground-name">ElternPop</p>
+                <p class="playground-caption">A handbook and tools for new parents in Berlin</p>
+                <span class="case-see-more">See more &rarr;</span>
+            </a>
+
+            <a href="projects/mari.html" class="playground-item" data-project="mari">
+                <img src="projects/img/playground/mari.webp" alt="" width="1000" height="625" loading="lazy">
+                <p class="playground-name">Mari</p>
+                <p class="playground-caption">Four-agent AI planning pipeline, made in 2 hours at a hackathon</p>
+                <span class="case-see-more">See more &rarr;</span>
+            </a>
+
         </div>
 
     </section>
@@ -464,7 +470,7 @@
     </footer>
 
     <!-- Our JavaScript file (loaded at the bottom so HTML loads first) -->
-    <script src="js/main.js?v=19"></script>
+    <script src="js/main.js?v=20"></script>
     <!-- Hero improvements — must load AFTER main.js (it takes over the parallax) -->
     <script src="js/lab.js?v=1"></script>
 

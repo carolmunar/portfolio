@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElternPop · Carol Munar</title>
+    <link rel="icon" type="image/png" href="../favicon.png">
+
+    <!-- SEO -->
+    <meta name="description" content="How Carol Munar designed and built ElternPop, a handbook and set of tools for international parents in Berlin, using AI tools.">
+    <link rel="canonical" href="https://www.carolmunar.com/projects/elternpop">
+
+    <!-- Open Graph -->
+    <meta property="og:type"        content="website">
+    <meta property="og:url"         content="https://www.carolmunar.com/projects/elternpop">
+    <meta property="og:title"       content="ElternPop · A Handbook for Parents in Berlin · Carol Munar">
+    <meta property="og:description" content="How Carol Munar designed and built ElternPop, a handbook and set of tools for international parents in Berlin, using AI tools.">
+    <meta property="og:image"       content="https://www.carolmunar.com/logos/og-image.png">
+
+    <!-- Same fonts as main portfolio -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Shared page styles (same file as the case studies) -->
+    <link rel="stylesheet" href="alphin.css?v=14">
+
+    <!-- PostHog Analytics -->
+    <script>
+        !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group identify setPersonProperties setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroups onFeatureFlags addFeatureFlagsHandler onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+        posthog.init('phc_B0JxLwVXjqtCLqUhzrqNUlNWBGZ2Au1851EdzqLn0kw', {
+            api_host: 'https://eu.i.posthog.com',
+            defaults: '2026-01-30'
+        })
+    </script>
+</head>
+<body>
+
+    <header class="cs-header">
+        <div>
+            <!-- Clicking the name goes back to the portfolio -->
+            <a href="../index.html" class="cs-header-name">Carol Munar</a>
+            <p class="cs-header-role">Product Designer</p>
+        </div>
+        <nav class="cs-header-links" aria-label="Main">
+            <a href="../about.html" class="cs-header-contact">About</a>
+            <a href="mailto:caritomunar@gmail.com" class="cs-header-contact">Say Hola!</a>
+        </nav>
+    </header>
+
+    <main class="cs-main">
+
+        <div class="cs-title-area">
+            <div>
+                <span class="cs-company-name">ElternPop</span>
+            </div>
+            <div>
+                <h1 class="cs-h1">The New Parent's Handbook to Berlin, Designed and Built with AI</h1>
+            </div>
+            <div class="cs-meta">
+                <div class="cs-meta-item">
+                    <span class="cs-meta-label">Year</span>
+                    <span class="cs-meta-value">2026 · Live product</span>
+                </div>
+                <div class="cs-meta-item">
+                    <span class="cs-meta-label">Industry</span>
+                    <span class="cs-meta-value">Family · Public services</span>
+                </div>
+                <div class="cs-meta-item">
+                    <span class="cs-meta-label">Scope</span>
+                    <span class="cs-meta-value">Research, design and build</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="cs-image-wrap">
+            <img src="img/elternpop-home.webp" alt="ElternPop homepage: The New Parent's Handbook to Berlin" width="2000" height="1250">
+        </div>
+        <a href="https://www.elternpop.com" class="cs-live-demo-link" target="_blank" rel="noopener">Visit elternpop.com</a>
+
+        <section class="cs-section">
+            <div class="cs-section-label">
+                <h2>Problem</h2>
+            </div>
+            <div class="cs-section-content">
+                <p>
+                    Navigating parental benefits in Germany is hard enough when you speak the language. The system is generous and logical, but it is written in a language that feels like a second barrier.
+                </p>
+                <p>
+                    I know this first-hand. ElternPop is for families like mine: expats trying to understand Elterngeld, Elternzeit and Kindergeld without a German bureaucracy degree. I kept hearing other parents ask the same questions I had asked.
+                </p>
+                <div class="cs-brief">
+                    <p class="cs-label-orange">The Brief</p>
+                    <p class="cs-brief-text">Help international parents in Berlin understand what they are entitled to, and what to do next, in plain English.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cs-section">
+            <div class="cs-section-label">
+                <h2>The First Idea</h2>
+            </div>
+            <div class="cs-section-content">
+                <p>
+                    ElternPop started as something else: a service that would handle the Elterngeld application for you. Parents would fill in their information, upload their documents, and ElternPop would do the rest. I tested the idea with a prototype made in Lovable, and asked Claude to turn the official form into a short, logical list of questions.
+                </p>
+                <p>
+                    The questions were good. Then I mapped the full process and found the problem: the application needs the newborn's original birth certificate. Not a copy. No parent is going to hand that to a third party, and no amount of good UX changes it.
+                </p>
+                <p>
+                    So I dropped the service and kept what parents could use straight away: clear information and tools they control themselves.
+                </p>
+            </div>
+        </section>
+
+        <section class="cs-section">
+            <div class="cs-section-label">
+                <h2>Solution</h2>
+            </div>
+            <div class="cs-section-content">
+                <p>
+                    A handbook instead of a middleman. The site brings together bureaucracy, health and community, with guides based on lived experience and tools that answer one question each.
+                </p>
+                <div class="cs-brief">
+                    <p class="cs-label-orange">Key Decisions</p>
+                    <div class="cs-decisions">
+                        <div>
+                            <p class="cs-decision-title cs-decision-title--medium">Answer the money question first.</p>
+                            <p>The Elterngeld calculator has three steps: situation, income, and time. A live summary stays visible, so parents see an estimate change as they answer instead of waiting for a result at the end.</p>
+                        </div>
+                        <div>
+                            <p class="cs-decision-title cs-decision-title--medium">Keep private numbers private.</p>
+                            <p>Income is sensitive. The calculation runs in the visitor's own browser, and the page says so.</p>
+                        </div>
+                        <div>
+                            <p class="cs-decision-title cs-decision-title--medium">Write like a parent, not like an office.</p>
+                            <p>Each guide explains one topic in plain English and keeps the German terms, because those are the words parents will see on the real forms.</p>
+                        </div>
+                        <div>
+                            <p class="cs-decision-title cs-decision-title--medium">Go beyond paperwork.</p>
+                            <p>An activity map lets families filter places by type and neighbourhood, from family centres to kids' museums. Settling in is also about finding other people.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="cs-image-wrap">
+            <img src="img/elternpop-calculator.webp" alt="Elterngeld calculator with three steps and a live summary of the estimate" width="2000" height="1250" loading="lazy">
+        </div>
+
+        <!-- Three phone screens side by side -->
+        <div class="cs-solution-gallery cs-phone-gallery">
+            <div class="cs-solution-row">
+                <div class="cs-solution-card"><img src="img/elternpop-phone-calculator.webp" alt="Calculator on a phone, choosing the family situation" width="780" height="1688" loading="lazy"></div>
+                <div class="cs-solution-card"><img src="img/elternpop-phone-map.webp" alt="Activity map filters on a phone" width="780" height="1688" loading="lazy"></div>
+                <div class="cs-solution-card"><img src="img/elternpop-phone-guide.webp" alt="Kindergeld guide on a phone" width="780" height="1688" loading="lazy"></div>
+            </div>
+        </div>
+
+        <section class="cs-section">
+            <div class="cs-section-label">
+                <h2>Working with AI</h2>
+            </div>
+            <div class="cs-section-content">
+                <p>
+                    I designed the screens in Figma and built the site with Claude Code and Cursor. AI let me own the whole product, from the first sketch to the live page. It also got things wrong, and those moments taught me the most.
+                </p>
+                <div class="cs-brief">
+                    <p class="cs-label-orange">Where AI Helped</p>
+                    <div class="cs-decisions">
+                        <div>
+                            <p class="cs-decision-title cs-decision-title--medium">Turning a form into a conversation.</p>
+                            <p>Claude extracted the key questions from the official form and put them in an order that works for someone short on sleep.</p>
+                        </div>
+                        <div>
+                            <p class="cs-decision-title cs-decision-title--medium">From Figma to a working site.</p>
+                            <p>I used AI to build the pages, the calculator and the map from my designs, then kept adjusting them until they matched.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="cs-brief">
+                    <p class="cs-label-orange">Where I Took Over</p>
+                    <div class="cs-decisions">
+                        <div>
+                            <p class="cs-decision-title cs-decision-title--medium">Knowing the real process.</p>
+                            <p>Claude suggested the application could be completed online. There is a digital platform, but it does not cover the full application. Only checking the real process showed that.</p>
+                        </div>
+                        <div>
+                            <p class="cs-decision-title cs-decision-title--medium">The logo.</p>
+                            <p>I tried several AI tools and every result had something off. So I designed it myself.</p>
+                        </div>
+                    </div>
+                </div>
+                <p>
+                    I wrote more about this in <a href="https://carolmunar.substack.com/p/ai-can-do-everything-until-it-cant" target="_blank" rel="noopener">AI can do everything. Until it can't</a>.
+                </p>
+            </div>
+        </section>
+
+        <section class="cs-section">
+            <div class="cs-section-label">
+                <h2>Impact</h2>
+            </div>
+            <div class="cs-section-content">
+                <p>
+                    I designed and launched ElternPop in 4 weeks, and it has reached more than 150 users.
+                </p>
+                <p>
+                    It is still a live product. I keep the guides up to date as the rules change, including the changes coming in 2027.
+                </p>
+            </div>
+        </section>
+
+        <section class="cs-section">
+            <div class="cs-section-label">
+                <h2>Learnings</h2>
+            </div>
+            <div class="cs-section-content">
+                <div>
+                    <p class="cs-decision-title">Map the whole process before designing a part of it.</p>
+                    <p>One requirement at the end of the process broke my first idea. I would now look for that kind of blocker before making any screens.</p>
+                </div>
+                <div>
+                    <p class="cs-decision-title">Some problems are not product problems.</p>
+                    <p>The birth certificate rule is policy. Accepting that early made room for a product that could ship.</p>
+                </div>
+                <div>
+                    <p class="cs-decision-title">AI needs someone who can tell when it is wrong.</p>
+                    <p>The more context I brought, the easier it was to notice when an answer did not match reality.</p>
+                </div>
+                <p class="cs-footer-role">
+                    Role: Founder and Product Designer · Research, product design, content and build · Made with Figma, Lovable, Claude Code and Cursor
+                </p>
+            </div>
+        </section>
+
+        <footer class="cs-footer">
+            <div class="cs-footer-nav">
+                <a href="../index.html#playground" class="cs-next-link">← Back to Playground</a>
+                <a href="mari.html" class="cs-next-link">Next: Mari →</a>
+            </div>
+        </footer>
+
+    </main>
+
+
+    <footer class="site-footer">
+        <div class="footer-logos">
+            <a href="https://www.linkedin.com/in/carolmunar/" target="_blank" rel="noopener" aria-label="LinkedIn">
+                <img src="../logos/linkedin.svg" alt="LinkedIn" width="24" height="24">
+            </a>
+            <a href="https://github.com/carolmunar" target="_blank" rel="noopener" aria-label="GitHub">
+                <img src="../logos/github.svg" alt="GitHub" width="24" height="24">
+            </a>
+            <a href="https://substack.com/@carolmunar" target="_blank" rel="noopener" aria-label="Substack">
+                <img src="../logos/substack.svg" alt="Substack" width="24" height="24">
+            </a>
+        </div>
+        <p class="footer-copy">©2026 Carol Munar</p>
+        <p class="footer-made">Made it with 🖤 and <a href="https://claude.ai/code" target="_blank" rel="noopener">Claude Code</a></p>
+    </footer>
+
+    <div id="scroll-blur" aria-hidden="true"></div>
+    <script src="blur.js"></script>
+    <!-- Floating section menu on the left (styles in alphin.css) -->
+    <script src="section-nav.js?v=7"></script>
+
+</body>
+</html>

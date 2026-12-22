@@ -83,6 +83,18 @@ body {
     gap: 24px;
 }
 
+/* ── PHONE SCREENS (ElternPop) ──
+   Desktop: lined up with the text column, so the phones stay phone-sized
+   and the floating menu doesn't cover them.
+   466px = 68px page margin + 398px label column. */
+@media (min-width: 900px) {
+    /* two class names = stronger than the .cs-solution-gallery rule below */
+    .cs-solution-gallery.cs-phone-gallery {
+        margin-left: 466px;
+        max-width: 774px;
+    }
+}
+
 /* ── ABOUT PAGE pieces ── */
 .about-portrait {
     width: 260px;

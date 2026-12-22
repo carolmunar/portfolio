@@ -50,4 +50,11 @@
         <priority>0.9</priority>
     </url>
 
+    <!-- Case study: ElternPop -->
+    <url>
+        <loc>https://carolmunar.com/projects/elternpop</loc>
+        <lastmod>2026-12-22</lastmod>
+        <priority>0.8</priority>
+    </url>
+
 </urlset>
