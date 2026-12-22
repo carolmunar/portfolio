@@ -92,6 +92,12 @@
     let selected = null;     // option highlighted but not confirmed yet
     let misses = 0;          // wrong cards tried
     let found = false;
+    let started = false;     // has the visitor touched the demo yet?
+
+    // Sends a named event to PostHog (does nothing if PostHog didn't load)
+    function track(name, details) {
+        if (typeof posthog !== 'undefined') posthog.capture(name, details);
+    }
 
     const target = () => TARGETS[targetIndex];
     const last = () => path[path.length - 1];
@@ -238,6 +244,9 @@
         if (!b) return;
         const d = b.dataset;
 
+        // First click on any button of the demo: count it once per visit to the page
+        if (!started) { started = true; track('finder_started'); }
+
         if ('target' in d) { startWith(Number(d.target)); draw(false); }
         else if ('another' in d) { startWith((targetIndex + 1) % TARGETS.length); draw(true); }
         else if ('goto' in d) { path = path.slice(0, Number(d.goto)); found = false; draw(true); }
@@ -251,7 +260,12 @@
             preview();
         }
         else if ('camera' in d) {
-            if (d.camera === target().answer) { found = true; draw(true); return; }
+            if (d.camera === target().answer) {
+                found = true;
+                track('finder_completed', { camera: target().answer, wrong_cards: misses });
+                draw(true);
+                return;
+            }
             misses += 1;
             message.textContent = `That is the ${d.camera}. Compare it with your photo and try again.`;
             b.querySelector('.finder-choose').textContent = 'Not this one';
